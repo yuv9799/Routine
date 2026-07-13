@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="TimeTable">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <title>College TimeTable</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            color: #1a1a2e;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            padding: 0 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #e94560, #c23152);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(233, 69, 96, 0.3);
+        }
+
+        .logo-text h1 {
+            color: #fff;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: #a0aec0;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-links a {
+            color: #a0aec0;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links a.active {
+            background: rgba(233, 69, 96, 0.2);
+            color: #e94560;
+        }
+
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e94560, #c23152);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 28px 24px;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .page-title h2 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a1a2e;
+            letter-spacing: -0.5px;
+        }
+
+        .page-title p {
+            color: #718096;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e94560, #c23152);
+            color: #fff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 14px rgba(233, 69, 96, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(233, 69, 96, 0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #4a5568;
+            border: 1.5px solid #e2e8f0;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            border-color: #e94560;
+            color: #e94560;
+            background: rgba(233, 69, 96, 0.05);
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .stat-icon.purple {
+            background: rgba(99, 102, 241, 0.12);
+            color: #6366f1;
+        }
+
+        .stat-icon.green {
+            background: rgba(16, 185, 129, 0.12);
+            color: #10b981;
+        }
+
+        .stat-icon.orange {
+            background: rgba(245, 158, 11, 0.12);
+            color: #f59e0b;
+        }
+
+        .stat-icon.blue {
+            background: rgba(59, 130, 246, 0.12);
+            color: #3b82f6;
+        }
+
+        .stat-info h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .stat-info p {
+            font-size: 13px;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        /* Period Headers */
+        .period-headers {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            border-radius: 14px;
+            padding: 14px 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+        }
+
+        .period-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        .period-label strong {
+            color: #e94560;
+            font-size: 14px;
+        }
+
+        .semester-badge {
+            background: rgba(233, 69, 96, 0.08);
+            color: #e94560;
+            padding: 6px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Timetable Container */
+        .timetable-wrapper {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            overflow: hidden;
+        }
+
+        .timetable-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #f0f0f5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .timetable-header h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .timetable-header h3 i {
+            color: #e94560;
+            margin-right: 8px;
+        }
+
+        .legend {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 4px;
+        }
+
+        .legend-dot.theory {
+            background: #6366f1;
+        }
+
+        .legend-dot.lab {
+            background: #10b981;
+        }
+
+        /* Table */
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        .timetable {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        .timetable thead th {
+            background: #f8fafc;
+            padding: 14px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a5568;
+            text-align: center;
+            border-bottom: 2px solid #e2e8f0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .timetable thead th:first-child {
+            text-align: center;
+            min-width: 70px;
+        }
+
+        .timetable tbody td {
+            padding: 0;
+            border: 1px solid #f0f0f5;
+            vertical-align: top;
+            position: relative;
+        }
+
+        .time-cell {
+            background: #f8fafc;
+            padding: 12px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #718096;
+            text-align: center;
+            white-space: nowrap;
+            border-right: 2px solid #e2e8f0;
+            width: 70px;
+        }
+
+        .time-cell .period-num {
+            display: block;
+            font-size: 13px;
+            color: #1a1a2e;
+            font-weight: 800;
+            margin-bottom: 2px;
+        }
+
+        .time-cell .time-range {
+            font-size: 10px;
+            color: #a0aec0;
+            display: block;
+            font-weight: 400;
+        }
+
+        /* Subject Card in cell */
+        .subject-card {
+            padding: 10px 12px;
+            margin: 4px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            min-height: 78px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .subject-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+            z-index: 5;
+        }
+
+        .subject-card .subject-code {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.15);
+            padding: 1px 8px;
+            border-radius: 4px;
+            margin-bottom: 4px;
+            align-self: flex-start;
+            letter-spacing: 0.3px;
+        }
+
+        .subject-card .subject-name {
+            font-size: 11px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.3;
+            margin-bottom: 3px;
+        }
+
+        .subject-card .subject-detail {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.85);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            line-height: 1.4;
+        }
+
+        .subject-card .subject-detail i {
+            font-size: 9px;
+            width: 12px;
+        }
+
+        /* Subject Colors */
+        .subject-se {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+        }
+
+        .subject-mlc {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .subject-daa {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        .subject-daal {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+        }
+
+        .subject-ai {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+        }
+
+        .subject-ob {
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+        }
+
+        .subject-cn {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+
+        .subject-cnl {
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+        }
+
+        .cell-empty {
+            height: 100%;
+            min-height: 78px;
+        }
+
+        .cell-empty:hover {
+            background: rgba(99, 102, 241, 0.03);
+        }
+
+        .cell-free {
+            padding: 10px;
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #cbd5e0;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .cell-free i {
+            margin-right: 4px;
+        }
+
+        /* Courses Section */
+        .section-title {
+            margin-top: 36px;
+            margin-bottom: 20px;
+        }
+
+        .section-title h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a2e;
+            letter-spacing: -0.3px;
+        }
+
+        .section-title p {
+            color: #718096;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .course-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .course-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .course-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .course-code-badge {
+            background: rgba(99, 102, 241, 0.1);
+            color: #6366f1;
+            padding: 3px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .course-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+        }
+
+        .course-card .course-faculty {
+            font-size: 12px;
+            color: #718096;
+            margin-bottom: 14px;
+        }
+
+        .course-card .course-faculty i {
+            margin-right: 4px;
+            width: 14px;
+        }
+
+        .playlist-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .playlist-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: #f8fafc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .playlist-link:hover {
+            background: #fef2f4;
+            border-color: rgba(233, 69, 96, 0.15);
+        }
+
+        .playlist-link .yt-icon {
+            width: 32px;
+            height: 22px;
+            background: #ff0000;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 12px;
+            color: #fff;
+        }
+
+        .playlist-link .playlist-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .playlist-link .playlist-info .pl-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #1a1a2e;
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .playlist-link .playlist-info .pl-meta {
+            font-size: 10px;
+            color: #a0aec0;
+            display: block;
+        }
+
+        .playlist-link .pl-arrow {
+            color: #a0aec0;
+            font-size: 12px;
+            transition: transform 0.3s;
+        }
+
+        .playlist-link:hover .pl-arrow {
+            color: #e94560;
+            transform: translateX(3px);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            padding: 20px 0;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer p {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #718096;
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #e94560;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: #fff;
+            border-radius: 20px;
+            padding: 32px;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: none;
+            background: #f0f0f5;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4a5568;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: #e94560;
+            color: #fff;
+        }
+
+        .modal-body p {
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #4a5568;
+        }
+
+        .modal-body p strong {
+            color: #1a1a2e;
+            min-width: 100px;
+            display: inline-block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-inner {
+                height: 60px;
+                padding: 0 4px;
+            }
+
+            .logo-text h1 {
+                font-size: 16px;
+            }
+
+            .logo-text span {
+                display: none;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+
+            .nav-links a span {
+                display: none;
+            }
+
+            .main-content {
+                padding: 16px;
+            }
+
+            .page-title h2 {
+                font-size: 20px;
+            }
+
+            .top-actions .btn-outline span {
+                display: none;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .stat-card {
+                padding: 14px;
+            }
+
+            .stat-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+
+            .stat-info h3 {
+                font-size: 18px;
+            }
+
+            .timetable thead th {
+                font-size: 11px;
+                padding: 10px 6px;
+            }
+
+            .time-cell {
+                width: 55px;
+                font-size: 10px;
+                padding: 10px 4px;
+            }
+
+            .time-cell .period-num {
+                font-size: 11px;
+            }
+
+            .time-cell .time-range {
+                font-size: 9px;
+            }
+
+            .subject-card .subject-name {
+                font-size: 10px;
+            }
+
+            .subject-card .subject-detail {
+                font-size: 9px;
+            }
+
+            .period-headers {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .legend {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                padding: 0 12px;
+            }
+
+            .logo-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 16px;
+            }
+
+            .nav-links a {
+                padding: 6px 8px;
+                font-size: 11px;
+            }
+
+            .timetable thead th {
+                font-size: 10px;
+                padding: 8px 4px;
+            }
+
+            .time-cell {
+                width: 48px;
+                font-size: 9px;
+                padding: 8px 2px;
+            }
+
+            .time-cell .period-num {
+                font-size: 10px;
+            }
+
+            .subject-card {
+                padding: 6px 8px;
+                min-height: 60px;
+            }
+
+            .subject-card .subject-name {
+                font-size: 9px;
+            }
+
+            .subject-card .subject-code {
+                font-size: 8px;
+                padding: 0 5px;
+            }
+
+            .modal {
+                padding: 20px;
+            }
+
+            .course-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo-section">
+                <div class="logo-icon">CS</div>
+                <div class="logo-text">
+                    <h1>CollegeSpace</h1>
+                    <span>Department of Computer Science</span>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="#schedule" class="active"><i class="fas fa-calendar-alt"></i> <span>Schedule</span></a>
+                <a href="#courses"><i class="fas fa-book"></i> <span>Courses</span></a>
+                <a href="#"><i class="fas fa-users"></i> <span>Faculty</span></a>
+                <a href="#"><i class="fas fa-bell"></i> <span>Notices</span></a>
+            </nav>
+            <div class="user-avatar">AY</div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content" id="schedule">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="page-title">
+                <h2>📅 Class Schedule</h2>
+                <p>B.Tech Computer Science · Semester 6 · Section A</p>
+            </div>
+            <div class="top-actions">
+                <button class="btn-outline"><i class="fas fa-download"></i> <span>Export</span></button>
+                <button class="btn-primary"><i class="fas fa-print"></i> <span>Print</span></button>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon purple"><i class="fas fa-book-open"></i></div>
+                <div class="stat-info">
+                    <h3>8</h3>
+                    <p>Subjects Enrolled</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fas fa-clock"></i></div>
+                <div class="stat-info">
+                    <h3>23</h3>
+                    <p>Hours / Week</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange"><i class="fas fa-chalkboard-teacher"></i></div>
+                <div class="stat-info">
+                    <h3>6</h3>
+                    <p>Faculty Members</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-info">
+                    <h3>82%</h3>
+                    <p>Attendance Rate</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Period Info -->
+        <div class="period-headers">
+            <div class="period-label">
+                <i class="fas fa-clock" style="color:#e94560;"></i>
+                <span><strong>P1</strong> 8:00–9:00 &nbsp;·&nbsp; <strong>P2</strong> 9:00–10:00 &nbsp;·&nbsp;
+                    <strong>P3</strong> 10:00–11:00 &nbsp;·&nbsp; <strong>P4</strong> 11:00–12:00 &nbsp;·&nbsp;
+                    <strong>P5</strong> 12:00–1:00 &nbsp;·&nbsp; <strong>P6</strong> 1:00–2:00</span>
+            </div>
+            <span class="semester-badge"><i class="fas fa-graduation-cap"></i> Even Semester 2025–26</span>
+        </div>
+
+        <!-- Timetable -->
+        <div class="timetable-wrapper">
+            <div class="timetable-header">
+                <h3><i class="fas fa-table"></i> Weekly TimeTable</h3>
+                <div class="legend">
+                    <span class="legend-item"><span class="legend-dot theory"></span> Theory</span>
+                    <span class="legend-item"><span class="legend-dot lab"></span> Lab</span>
+                </div>
+            </div>
+            <div class="table-scroll">
+                <table class="timetable" id="timetable">
+                    <thead>
+                        <tr>
+                            <th>Period</th>
+                            <th>Monday</th>
+                            <th>Tuesday</th>
+                            <th>Wednesday</th>
+                            <th>Thursday</th>
+                            <th>Friday</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- P1: 8:00–9:00 -->
+                        <tr>
+                            <td class="time-cell">
+                                <span class="period-num">P1</span>
+                                <span class="time-range">8:00–9:00</span>
+                            </td>
+                            <!-- Mon -->
+                            <td class="subject-cell" data-day="Monday" data-period="P1" data-time="8:00–9:00 AM">
+                                <div class="subject-card subject-se" onclick="showDetails(this)">
+                                    <span class="subject-code">SE</span>
+                                    <div class="subject-name">Software Engineering</div>
+                                    <div class="subject-detail"><i class="fas fa-user"></i> Dr. Raghunath Dey · C25-A207
+                                    </div>
+                                </div>
+                            </td>
+                            <!-- Tue -->
+                            <td class="subject-cell" data-day="Tuesday" data-period="P1" data-time="8:00–9:00 AM">
+                                <div class="cell-free"><i class="fas fa-minus-circle"></i> Free</div>
+                            </td>
+                            <!-- Wed -->
+                            <td class="subject-cell" data-day="Wednesday" data-period="P1" data-time="8:00–9:00 AM">
+                                <div class="subject-card subject-mlc" onclick="showDetails(this)">
+                                    <span class="subject-code">MLC</span>
+                                    <div class="subject-name">Machine Learning Concepts</div>
+                                    <div class="subject-detail"><i class="fas fa-user"></i> Dr. Biranchi Narayan Rath ·
+                                        C25-A315</div>
+                                </div>
+                            </td>
+                            <!-- Thu -->
+                            <td class="subject-cell" data-day="Thursday" data-period="P1" data-time="8:00–9:00 AM">
+                                <div class="subject-card subject-cn" onclick="showDetails(this)">
+                                    <span class="subject-code">CN</span>
+                                    <div class="subject-name">Computer Networks</div>
+                                    <div class="subject-detail"><i class="fas fa-user"></i> Dr. Bhaswati Sahoo ·
+                                        C25-B113</div>
+                                </div>
+                            </td>
+                            <!-- Fri -->
+                            <td class="subject-cell" data-day="Friday" data-period="P1" data-time="8:00–9:00 AM">
+                                <div class="subject-card subject-daa" onclick="showDetails(this)">
+                                    <span class="subject-code">DAA</span>
+                                    <div class="subject-name">Design & Analysis of Algorithms</div>
+                                    <div class="subject-detail"><i class="fas fa-user"></i> Mrs. Lipika Mohanty ·
+                                        C25-A101</div>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- P2: 9:00–10:00 -->
+                        <tr>
+                            <td class="time-cell">
+                                <span class="period-num">P2</span>
+                                <span class="time-range">9:00–10:00</span>
+                            </td>
+                            <!-- Mon -->
+                            <td class="subject-cell" data-day="Monday" data-period="P2" data-time="9:00–10:00 AM">
+                                <div class="subject-card subject-mlc" onclick="showDetails(this)">
+                                    <span class="subject-code">MLC</span>
+                                    <div class="subject-name">Machine Learning Concepts</div>
+                                    <div class="subject-detail"><i class="fas fa-user"></i> Dr. Biranchi Narayan Rath ·
+                                        C25-A207</div>
+                                </div>
+                            </td>
+                            <!-- Tue -->
+                            <td class="subject-cell" data-day="Tuesday" data-period="P2" data-time="9:00–10:00 AM">
+                                <div class="subject-card subject-daal" onclick="showDetails(this)">
+                                    <span class="subject-code">DAAL</span>
+                                    <div class="subject-name">DAA Lab</div>
+                                    <div class="subject-detail"><i class="fas fa-flask"></i> Mrs. Lipika Mohanty ·
+                                        C25-B302</div>
+                                </div>
+                            </td>
+                            <!-- Wed -->
+                            <td class="subject-cell" data-day="Wednesday" data-period="P2" data-time="9:00–10:00 AM">
+                                <div class="subject-card subject-se" onclick="showDetails(this)">
+                                    <span class="subject-code">SE</span>
+                                    <div class="subject-name">Software Engineering</div>
+                                    <div class="subject-detail"><i class="fas fa-user"></i> Dr. Raghunath Dey · C25-A315
+                                    </div>
+                                </div>
+                            </td>
+                            <!-- Thu -->
+                            <td class="subject-cell" data-day="Thursday" data-period="P2" data-time="9:00–10:00 AM">
+                                <div class="subject-card subject-cnl" onclick="showDetails(this)">
+                                    <span class="subject-code">CNL</span>
+                                    <div class="subject-name">Computer Networks Lab</div>
+                                    <div class="subject-detail"><i class="fas fa-flask"></i> Dr. Bhaswati Sahoo ·
+                                        C25-B314</div>
+                                </div>
+                            </td>
+                            <!-- Fri -->
+                            <td class="subject-cell" data-day="Friday" data-period="P2" data-time="9:00–10:00 AM">
+                                <div class="subject-card subject-ob" onclick="showDetails(this)">
+                                    <span class="subject-code">OB</span>
+                                    <div class="subject-name">Organisational Behaviour</div>
+                                    <div class="subject-detail"><i class="fas fa-user"></i> Dr. Jayalaxmi Samal ·
+                                        C25-A101</div>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- P3: 10:00–11:00 -->
+                        <tr>
+                            <td class="time-cell">
+                                <span class="period-num">P3</span>
+                                <span class="time-range">10:00–11:00</span>
+                            </td>
+                            <!-- Mon -->
+                            <td class="subject-cell" data-day="Monday" data-period="P3" data-time="10:00–11:00 AM">
+                                <div class="subject-card subject-daa" onclick="showDetails(this)">
+                                    <span class="subject-code">DAA</span>
+                                    <div class="subject-name">Design & Analysis of Algorithms</div>
+                                    <div class="subject-detail"><i class="fas fa-user"></i> Mrs. Lipika Mohanty ·
+                                        C25-A207</div>
+                                </div>
+                            </td>
+                            <!-- Tue -->
+                            <td class="subject-cell" data-day="Tuesday" data-period="P3" data-time="10:00–11:00 AM">
+                                <div class="subject-card subject-daal" onclick="showDetails(this)">
+                                    <span class="subject-code">DAAL</span>
+                                    <div class="subject-name">DAA Lab</div>
+                                    <div class="subject-detail"><i class="fas fa-flask"></i> Mrs. Lipika Mohanty ·
+                                        C25-B302</div>
+                                </div>
+                            </td>
+                            <!-- Wed -->
+                            <td class="subject-cell" data-day="Wednesday" data-period="P3" data-time="10:00–11:00 AM">
+                                <div class="subject-card subject-ai" onclick="showDetails(this)">
+                                    <span class="subject-code">AI</span>
+                                    <div class="subject-name">Artificial Intelligence</div>
+                                    <div class="subject-detail"><i class="fas fa-user"></i> Prof. (Dr.) Madhabananda Das
+                                        · C25-A315</div>
+                                </div>
+                            </td>
+                            <!-- Thu -->
+                            <td class="subject-cell" data-day="Thursday" data-period="P3" data-time="10:00–11:00 AM">
+                                <div class="subject-card subject-cnl" onclick="showDetails(this)">
+                                    <span class="subject-code">CNL</span>
+                                    <div class="subject-name">Computer Networks Lab</div>
+                                    <div class="subject-detail"><i class="fas fa-flask"></i> Dr. Bhaswati Sahoo ·
+                                        C25-B314</div>
+                                </div>
+                            </td>
+                            <!-- Fri -->
+                            <td class="subject-cell" data-day="Friday" data-period="P3" data-time="10:00–11:00 AM">
+                                <div class="subject-card subject-ai" onclick="showDetails(this)">
+                                    <span class="subject-code">AI</span>
+                                    <div class="subject-name">Artificial Intelligence</div>
+                                    <div class="subject-detail"><i class="fas fa-user"></i> Prof. (Dr.) Madhabananda Das
+                                        · C25-A101</div>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- P4: 11:00–12:00 -->
+                        <tr>
+                            <td class="time-cell">
+                                <span class="period-num">P4</span>
+                                <span class="time-range">11:00–12:00</span>
+                            </td>
+                            <!-- Mon -->
+                            <td class="subject-cell" data-day="Monday" data-period="P4" data-time="11:00 AM–12:00 PM">
+                                <div class="subject-card subject-ai" onclick="showDetails(this)">
+                                    <span class="subject-code">AI</span>
+                                    <div class="subject-name">Artificial Intelligence</div>
+                                    <div class="subject-detail"><i class="fas fa-user"></i> Prof. (Dr.) Madhabananda Das
+                                        · C25-A207</div>
+                                </div>
+                            </td>
+                            <!-- Tue -->
+                            <td class="subject-cell" data-day="Tuesday" data-period="P4" data-time="11:00 AM–12:00 PM">
+                                <div class="subject-card subject-ob" onclick="showDetails(this)">
+                                    <span class="subject-code">OB</span>
+                                    <div class="subject-name">Organisational Behaviour</div>
+                                    <div class="subject-detail"><i class="fas fa-user"></i> Dr. Jayalaxmi Samal ·
+                                        C25-A218</div>
+                                </div>
+                            </td>
+                            <!-- Wed -->
+                            <td class="subject-cell" data-day="Wednesday" data-period="P4"
+                                data-time="11:00 AM–12:00 PM">
+                                <div class="subject-card subject-ob" onclick="showDetails(this)">
+                                    <span class="subject-code">OB</span>
+                                    <div class="subject-name">Organisational Behaviour</div>
+                                    <div class="subject-detail"><i class="fas fa-user"></i> Dr. Jayalaxmi Samal ·
+                                        C25-A315</div>
+                                </div>
+                            </td>
+                            <!-- Thu -->
+                            <td class="subject-cell" data-day="Thursday" data-period="P4" data-time="11:00 AM–12:00 PM">
+                                <div class="subject-card subject-daa" onclick="showDetails(this)">
+                                    <span class="subject-code">DAA</span>
+                                    <div class="subject-name">Design & Analysis of Algorithms</div>
+                                    <div class="subject-detail"><i class="fas fa-user"></i> Mrs. Lipika Mohanty ·
+                                        C25-B215</div>
+                                </div>
+                            </td>
+                            <!-- Fri -->
+                            <td class="subject-cell" data-day="Friday" data-period="P4" data-time="11:00 AM–12:00 PM">
+                                <div class="subject-card subject-se" onclick="showDetails(this)">
+                                    <span class="subject-code">SE</span>
+                                    <div class="subject-name">Software Engineering</div>
+                                    <div class="subject-detail"><i class="fas fa-user"></i> Dr. Raghunath Dey · C25-A101
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- P5: 12:00–1:00 -->
+                        <tr>
+                            <td class="time-cell">
+                                <span class="period-num">P5</span>
+                                <span class="time-range">12:00–1:00</span>
+                            </td>
+                            <!-- Mon -->
+                            <td class="subject-cell" data-day="Monday" data-period="P5" data-time="12:00–1:00 PM">
+                                <div class="cell-free"><i class="fas fa-minus-circle"></i> Free</div>
+                            </td>
+                            <!-- Tue -->
+                            <td class="subject-cell" data-day="Tuesday" data-period="P5" data-time="12:00–1:00 PM">
+                                <div class="subject-card subject-mlc" onclick="showDetails(this)">
+                                    <span class="subject-code">MLC</span>
+                                    <div class="subject-name">Machine Learning Concepts</div>
+                                    <div class="subject-detail"><i class="fas fa-user"></i> Dr. Biranchi Narayan Rath ·
+                                        C25-A218</div>
+                                </div>
+                            </td>
+                            <!-- Wed -->
+                            <td class="subject-cell" data-day="Wednesday" data-period="P5" data-time="12:00–1:00 PM">
+                                <div class="cell-free"><i class="fas fa-minus-circle"></i> Free</div>
+                            </td>
+                            <!-- Thu -->
+                            <td class="subject-cell" data-day="Thursday" data-period="P5" data-time="12:00–1:00 PM">
+                                <div class="subject-card subject-se" onclick="showDetails(this)">
+                                    <span class="subject-code">SE</span>
+                                    <div class="subject-name">Software Engineering</div>
+                                    <div class="subject-detail"><i class="fas fa-user"></i> Dr. Raghunath Dey · C25-B215
+                                    </div>
+                                </div>
+                            </td>
+                            <!-- Fri -->
+                            <td class="subject-cell" data-day="Friday" data-period="P5" data-time="12:00–1:00 PM">
+                                <div class="subject-card subject-cn" onclick="showDetails(this)">
+                                    <span class="subject-code">CN</span>
+                                    <div class="subject-name">Computer Networks</div>
+                                    <div class="subject-detail"><i class="fas fa-user"></i> Dr. Bhaswati Sahoo ·
+                                        C25-A101</div>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- P6: 1:00–2:00 -->
+                        <tr>
+                            <td class="time-cell">
+                                <span class="period-num">P6</span>
+                                <span class="time-range">1:00–2:00</span>
+                            </td>
+                            <!-- Mon -->
+                            <td class="subject-cell" data-day="Monday" data-period="P6" data-time="1:00–2:00 PM">
+                                <div class="cell-free"><i class="fas fa-minus-circle"></i> Free</div>
+                            </td>
+                            <!-- Tue -->
+                            <td class="subject-cell" data-day="Tuesday" data-period="P6" data-time="1:00–2:00 PM">
+                                <div class="subject-card subject-cn" onclick="showDetails(this)">
+                                    <span class="subject-code">CN</span>
+                                    <div class="subject-name">Computer Networks</div>
+                                    <div class="subject-detail"><i class="fas fa-user"></i> Dr. Bhaswati Sahoo ·
+                                        C25-A218</div>
+                                </div>
+                            </td>
+                            <!-- Wed -->
+                            <td class="subject-cell" data-day="Wednesday" data-period="P6" data-time="1:00–2:00 PM">
+                                <div class="cell-free"><i class="fas fa-minus-circle"></i> Free</div>
+                            </td>
+                            <!-- Thu -->
+                            <td class="subject-cell" data-day="Thursday" data-period="P6" data-time="1:00–2:00 PM">
+                                <div class="cell-free"><i class="fas fa-minus-circle"></i> Free</div>
+                            </td>
+                            <!-- Fri -->
+                            <td class="subject-cell" data-day="Friday" data-period="P6" data-time="1:00–2:00 PM">
+                                <div class="cell-free"><i class="fas fa-minus-circle"></i> Free</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ============ COURSES SECTION ============ -->
+        <div class="section-title" id="courses">
+            <h2>📚 Courses & Playlists</h2>
+            <p>Best YouTube playlists curated for each subject to help you learn and revise</p>
+        </div>
+
+        <div class="courses-grid">
+            <!-- SE - Software Engineering -->
+            <div class="course-card">
+                <div class="course-card-top">
+                    <div class="course-icon subject-se" style="border-radius:14px;">SE</div>
+                    <span class="course-code-badge">Theory</span>
+                </div>
+                <h3>Software Engineering</h3>
+                <div class="course-faculty"><i class="fas fa-user-tie"></i> Dr. Raghunath Dey</div>
+                <div class="playlist-links">
+                    <a class="playlist-link"
+                        href="https://www.youtube.com/playlist?list=PLfNKAsmI385KRt6W0Qmp3Z0QPnpsuOsJr" target="_blank">
+                        <div class="yt-icon"><i class="fab fa-youtube"></i></div>
+                        <div class="playlist-info">
+                            <span class="pl-title">Software Engineering Full Course</span>
+                            <span class="pl-meta">Best Playlist · 40+ videos</span>
+                        </div>
+                        <i class="fas fa-chevron-right pl-arrow"></i>
+                    </a>
+                    <a class="playlist-link"
+                        href="https://www.youtube.com/playlist?list=PLxCzCOWd7aiEed7SKZBnC6ypFDWYLRvB2" target="_blank">
+                        <div class="yt-icon"><i class="fab fa-youtube"></i></div>
+                        <div class="playlist-info">
+                            <span class="pl-title">SE Complete Course</span>
+                            <span class="pl-meta">Full syllabus · 60+ videos</span>
+                        </div>
+                        <i class="fas fa-chevron-right pl-arrow"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- MLC - Machine Learning Concepts -->
+            <div class="course-card">
+                <div class="course-card-top">
+                    <div class="course-icon subject-mlc" style="border-radius:14px;">MLC</div>
+                    <span class="course-code-badge">Theory</span>
+                </div>
+                <h3>Machine Learning Concepts</h3>
+                <div class="course-faculty"><i class="fas fa-user-tie"></i> Dr. Biranchi Narayan Rath</div>
+                <div class="playlist-links">
+                    <a class="playlist-link"
+                        href="https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU" target="_blank">
+                        <div class="yt-icon"><i class="fab fa-youtube"></i></div>
+                        <div class="playlist-info">
+                            <span class="pl-title">Stanford ML by Andrew Ng</span>
+                            <span class="pl-meta">Most popular · 100+ videos</span>
+                        </div>
+                        <i class="fas fa-chevron-right pl-arrow"></i>
+                    </a>
+                    <a class="playlist-link"
+                        href="https://www.youtube.com/playlist?list=PLYwpaL_SFmcBhOEPwf5cFwqo5B-cP9G4P" target="_blank">
+                        <div class="yt-icon"><i class="fab fa-youtube"></i></div>
+                        <div class="playlist-info">
+                            <span class="pl-title">ML by CodeBasics</span>
+                            <span class="pl-meta">Beginner friendly · 30+ videos</span>
+                        </div>
+                        <i class="fas fa-chevron-right pl-arrow"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- DAA - Design and Analysis of Algorithms -->
+            <div class="course-card">
+                <div class="course-card-top">
+                    <div class="course-icon subject-daa" style="border-radius:14px;">DAA</div>
+                    <span class="course-code-badge">Theory</span>
+                </div>
+                <h3>Design & Analysis of Algorithms</h3>
+                <div class="course-faculty"><i class="fas fa-user-tie"></i> Mrs. Lipika Mohanty</div>
+                <div class="playlist-links">
+                    <a class="playlist-link"
+                        href="https://www.youtube.com/playlist?list=PLDN4rrl48XKpZkf03iYFl-O29szjTrs_O" target="_blank">
+                        <div class="yt-icon"><i class="fab fa-youtube"></i></div>
+                        <div class="playlist-info">
+                            <span class="pl-title">Algorithms by Abdul Bari</span>
+                            <span class="pl-meta">Best for DAA · 50+ videos</span>
+                        </div>
+                        <i class="fas fa-chevron-right pl-arrow"></i>
+                    </a>
+                    <a class="playlist-link" href="https://youtube.com/playlist?list=PLxCzCOWd7aiHcmS4i14bI0VrMbZTUvlTa"
+                        target="_blank">
+                        <div class="yt-icon"><i class="fab fa-youtube"></i></div>
+                        <div class="playlist-info">
+                            <span class="pl-title">DAA by Gate Smashers</span>
+                            <span class="pl-meta">Exam focused · 60+ videos</span>
+                        </div>
+                        <i class="fas fa-chevron-right pl-arrow"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- DAAL - DAA Lab -->
+            <div class="course-card">
+                <div class="course-card-top">
+                    <div class="course-icon subject-daal" style="border-radius:14px;">DAAL</div>
+                    <span class="course-code-badge">Lab</span>
+                </div>
+                <h3>DAA Lab</h3>
+                <div class="course-faculty"><i class="fas fa-user-tie"></i> Mrs. Lipika Mohanty</div>
+                <div class="playlist-links">
+                    <a class="playlist-link"
+                        href="https://www.youtube.com/playlist?list=PLeo1K3hjS3uu_n_a__MI_KktGTLYopZ12" target="_blank">
+                        <div class="yt-icon"><i class="fab fa-youtube"></i></div>
+                        <div class="playlist-info">
+                            <span class="pl-title">DSA Full Course by CodeWithHarry</span>
+                            <span class="pl-meta">Best for lab prep · 70+ videos</span>
+                        </div>
+                        <i class="fas fa-chevron-right pl-arrow"></i>
+                    </a>
+                    <a class="playlist-link"
+                        href="https://www.youtube.com/playlist?list=PLxCzCOWd7aiHcmS4i14bI0VrMbZTUvlTa" target="_blank">
+                        <div class="yt-icon"><i class="fab fa-youtube"></i></div>
+                        <div class="playlist-info">
+                            <span class="pl-title">DAA by Gate Smashers</span>
+                            <span class="pl-meta">Complete DAA theory · 60+ videos</span>
+                        </div>
+                        <i class="fas fa-chevron-right pl-arrow"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- AI - Artificial Intelligence -->
+            <div class="course-card">
+                <div class="course-card-top">
+                    <div class="course-icon subject-ai" style="border-radius:14px;">AI</div>
+                    <span class="course-code-badge">Theory</span>
+                </div>
+                <h3>Artificial Intelligence</h3>
+                <div class="course-faculty"><i class="fas fa-user-tie"></i> Prof. (Dr.) Madhabananda Das</div>
+                <div class="playlist-links">
+                    <a class="playlist-link"
+                        href="https://www.youtube.com/playlist?list=PLzs7q4LSx_lRtpw45Rw8MOFLl_oqljz26" target="_blank">
+                        <div class="yt-icon"><i class="fab fa-youtube"></i></div>
+                        <div class="playlist-info">
+                            <span class="pl-title">AI by Gate Smashers</span>
+                            <span class="pl-meta">Complete syllabus · 50+ videos</span>
+                        </div>
+                        <i class="fas fa-chevron-right pl-arrow"></i>
+                    </a>
+                    <a class="playlist-link"
+                        href="https://www.youtube.com/playlist?list=PLxCzCOWd7aiHGhOHV-nwb0HR5US5GFKFI" target="_blank">
+                        <div class="yt-icon"><i class="fab fa-youtube"></i></div>
+                        <div class="playlist-info">
+                            <span class="pl-title">AI Full Course</span>
+                            <span class="pl-meta">Detailed lectures · 60+ videos</span>
+                        </div>
+                        <i class="fas fa-chevron-right pl-arrow"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- OB - Organisational Behaviour -->
+            <div class="course-card">
+                <div class="course-card-top">
+                    <div class="course-icon subject-ob" style="border-radius:14px;">OB</div>
+                    <span class="course-code-badge">Theory</span>
+                </div>
+                <h3>Organisational Behaviour</h3>
+                <div class="course-faculty"><i class="fas fa-user-tie"></i> Dr. Jayalaxmi Samal</div>
+                <div class="playlist-links">
+                    <a class="playlist-link"
+                        href="https://www.youtube.com/playlist?list=PLsh2FvSr3n7de4MNZdEb3WMePB4zSMnPa" target="_blank">
+                        <div class="yt-icon"><i class="fab fa-youtube"></i></div>
+                        <div class="playlist-info">
+                            <span class="pl-title">OB Complete Course</span>
+                            <span class="pl-meta">Management concepts · 25+ videos</span>
+                        </div>
+                        <i class="fas fa-chevron-right pl-arrow"></i>
+                    </a>
+                    <a class="playlist-link"
+                        href="https://www.youtube.com/playlist?list=PLVhbHYUgQ-TLSs3A3tE9rOEhsQmlkqukI" target="_blank">
+                        <div class="yt-icon"><i class="fab fa-youtube"></i></div>
+                        <div class="playlist-info">
+                            <span class="pl-title">OB by DWIVEDI Guidance</span>
+                            <span class="pl-meta">BBA/B.Com focused · 30+ videos</span>
+                        </div>
+                        <i class="fas fa-chevron-right pl-arrow"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- CN - Computer Networks -->
+            <div class="course-card">
+                <div class="course-card-top">
+                    <div class="course-icon subject-cn" style="border-radius:14px;">CN</div>
+                    <span class="course-code-badge">Theory</span>
+                </div>
+                <h3>Computer Networks</h3>
+                <div class="course-faculty"><i class="fas fa-user-tie"></i> Dr. Bhaswati Sahoo</div>
+                <div class="playlist-links">
+                    <a class="playlist-link"
+                        href="https://www.youtube.com/playlist?list=PLqleLpAMfxGAkXyW-QIwBPYDXpxAmb5La" target="_blank">
+                        <div class="yt-icon"><i class="fab fa-youtube"></i></div>
+                        <div class="playlist-info">
+                            <span class="pl-title">CN by Easy Engineering</span>
+                            <span class="pl-meta">Clear concepts · 30+ videos</span>
+                        </div>
+                        <i class="fas fa-chevron-right pl-arrow"></i>
+                    </a>
+                    <a class="playlist-link" href="https://youtube.com/playlist?list=PLxCzCOWd7aiGFBD2-2joCpWOLUrDLvVV_"
+                        target="_blank">
+                        <div class="yt-icon"><i class="fab fa-youtube"></i></div>
+                        <div class="playlist-info">
+                            <span class="pl-title">CN by Gate Smashers</span>
+                            <span class="pl-meta">Best for exams · 100+ videos</span>
+                        </div>
+                        <i class="fas fa-chevron-right pl-arrow"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- CNL - Computer Networks Lab -->
+            <div class="course-card">
+                <div class="course-card-top">
+                    <div class="course-icon subject-cnl" style="border-radius:14px;">CNL</div>
+                    <span class="course-code-badge">Lab</span>
+                </div>
+                <h3>Computer Networks Lab</h3>
+                <div class="course-faculty"><i class="fas fa-user-tie"></i> Dr. Bhaswati Sahoo</div>
+                <div class="playlist-links">
+                    <a class="playlist-link"
+                        href="https://www.youtube.com/playlist?list=PLletCzWRuhgg_Z9p5USL9DshJ1bwU02Ff" target="_blank">
+                        <div class="yt-icon"><i class="fab fa-youtube"></i></div>
+                        <div class="playlist-info">
+                            <span class="pl-title">CN Lab Practicals</span>
+                            <span class="pl-meta">Hands-on labs · 20+ videos</span>
+                        </div>
+                        <i class="fas fa-chevron-right pl-arrow"></i>
+                    </a>
+                    <a class="playlist-link"
+                        href="https://www.youtube.com/playlist?list=PLZURQ_XyXLwD6ScmyrzzvFMgidIQQX05N" target="_blank">
+                        <div class="yt-icon"><i class="fab fa-youtube"></i></div>
+                        <div class="playlist-info">
+                            <span class="pl-title">Packet Tracer Lab Tutorials</span>
+                            <span class="pl-meta">Network simulation · 15+ videos</span>
+                        </div>
+                        <i class="fas fa-chevron-right pl-arrow"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; 2026 CollegeSpace · Department of Computer Science & Engineering</p>
+            <div class="footer-links">
+                <a href="#"><i class="fas fa-envelope"></i> support@collegespace.edu</a>
+                <a href="#"><i class="fas fa-question-circle"></i> Help</a>
+                <a href="#"><i class="fas fa-cog"></i> Settings</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="subjectModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Subject Details</h3>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <p><strong>📖 Subject:</strong> <span id="mSubject"></span></p>
+                <p><strong>👨‍🏫 Faculty:</strong> <span id="mFaculty"></span></p>
+                <p><strong>📍 Location:</strong> <span id="mLocation"></span></p>
+                <p><strong>⏰ Time:</strong> <span id="mTime"></span></p>
+                <p><strong>📅 Day:</strong> <span id="mDay"></span></p>
+                <p><strong>🏷️ Type:</strong> <span id="mType"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Register Service Worker for offline support
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('SW registered:', reg.scope))
+                    .catch(err => console.log('SW registration failed:', err));
+            });
+        }
+
+        const subjectsData = {
+            "Software Engineering": {
+                code: "SE",
+                faculty: "Dr. Raghunath Dey",
+                location: "Room C25-A207",
+                type: "Theory"
+            },
+            "Machine Learning Concepts": {
+                code: "MLC",
+                faculty: "Dr. Biranchi Narayan Rath",
+                location: "Room C25-A207",
+                type: "Theory"
+            },
+            "Design & Analysis of Algorithms": {
+                code: "DAA",
+                faculty: "Mrs. Lipika Mohanty",
+                location: "Room C25-A207",
+                type: "Theory"
+            },
+            "DAA Lab": {
+                code: "DAAL",
+                faculty: "Mrs. Lipika Mohanty",
+                location: "Lab C25-B302",
+                type: "Lab"
+            },
+            "Artificial Intelligence": {
+                code: "AI",
+                faculty: "Prof. (Dr.) Madhabananda Das",
+                location: "Room C25-A207",
+                type: "Theory"
+            },
+            "Organisational Behaviour": {
+                code: "OB",
+                faculty: "Dr. Jayalaxmi Samal",
+                location: "Room C25-A218",
+                type: "Theory"
+            },
+            "Computer Networks": {
+                code: "CN",
+                faculty: "Dr. Bhaswati Sahoo",
+                location: "Room C25-B113",
+                type: "Theory"
+            },
+            "Computer Networks Lab": {
+                code: "CNL",
+                faculty: "Dr. Bhaswati Sahoo",
+                location: "Lab C25-B314",
+                type: "Lab"
+            }
+        };
+
+        function showDetails(el) {
+            const card = el.closest('.subject-card');
+            const nameEl = card.querySelector('.subject-name');
+            const detailEl = card.querySelector('.subject-detail');
+            const cell = card.closest('.subject-cell');
+
+            let subjectName = nameEl.textContent.trim();
+            let detailText = detailEl.textContent.trim();
+
+            const timeSlot = cell.dataset.time || '';
+            const day = cell.dataset.day || '';
+
+            const info = subjectsData[subjectName] || {};
+
+            document.getElementById('mSubject').textContent = subjectName;
+            document.getElementById('mFaculty').textContent = info.faculty || '—';
+            document.getElementById('mLocation').textContent = info.location || '—';
+            document.getElementById('mTime').textContent = timeSlot || '—';
+            document.getElementById('mDay').textContent = day || '—';
+            document.getElementById('mType').textContent = info.type || '—';
+
+            document.getElementById('modalTitle').textContent = subjectName;
+            document.getElementById('subjectModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('subjectModal').classList.remove('active');
+        }
+
+        document.getElementById('subjectModal').addEventListener('click', function (e) {
+            if (e.target === this) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+
+</html>

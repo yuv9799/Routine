@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Install on Phone</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #1a1a2e;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 540px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #a0aec0;
+            font-size: 16px;
+            margin-bottom: 32px;
+        }
+
+        .device-card {
+            background: #16213e;
+            border-radius: 20px;
+            padding: 28px 24px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(233, 69, 96, 0.15);
+            text-align: left;
+        }
+
+        .device-card h3 {
+            color: #e94560;
+            font-size: 18px;
+            margin-bottom: 14px;
+        }
+
+        .device-card ol {
+            padding-left: 20px;
+            color: #cbd5e0;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .device-card li {
+            margin-bottom: 10px;
+        }
+
+        .device-card li strong {
+            color: #fff;
+        }
+
+        .step-icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: #e94560;
+            color: #fff;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+
+        .btn-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #e94560, #c23152);
+            color: #fff;
+            padding: 14px 40px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 12px;
+            box-shadow: 0 4px 20px rgba(233, 69, 96, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .btn-link:hover {
+            transform: translateY(-2px);
+        }
+
+        .note {
+            color: #718096;
+            font-size: 13px;
+            margin-top: 24px;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📱 College TimeTable</h1>
+        <p class="subtitle">Access your timetable on your phone</p>
+
+        <div class="badge">✅ PWA Ready - No APK needed!</div>
+
+        <div class="device-card">
+            <h3>📱 <strong>Android</strong> (Chrome)</h3>
+            <ol>
+                <li><span class="step-icon">1</span> Open <strong>index.html</strong> in <strong>Chrome</strong></li>
+                <li><span class="step-icon">2</span> Tap the <strong>⋮ menu</strong> (three dots)</li>
+                <li><span class="step-icon">3</span> Tap <strong>"Add to Home screen"</strong></li>
+                <li><span class="step-icon">4</span> Tap <strong>"Install"</strong></li>
+                <li><span class="step-icon">5</span> It will appear as an <strong>app icon</strong> on your home screen!
+                </li>
+            </ol>
+        </div>
+
+        <div class="device-card">
+            <h3>🍎 <strong>iPhone / iPad</strong> (Safari)</h3>
+            <ol>
+                <li><span class="step-icon">1</span> Open <strong>index.html</strong> in <strong>Safari</strong></li>
+                <li><span class="step-icon">2</span> Tap the <strong>Share button</strong> 📤</li>
+                <li><span class="step-icon">3</span> Scroll down & tap <strong>"Add to Home Screen"</strong></li>
+                <li><span class="step-icon">4</span> Tap <strong>"Add"</strong> (top right)</li>
+                <li><span class="step-icon">5</span> It will appear as an <strong>app icon</strong> on your home screen!
+                </li>
+            </ol>
+        </div>
+
+        <a class="btn-link" href="index.html">🚀 Open TimeTable App</a>
+
+        <div class="note">
+            <strong>💡 No APK needed!</strong> This is a <strong>Progressive Web App (PWA)</strong> — it works offline,
+            launches full-screen like a native app, and can be installed directly from your browser.
+            No Google Play Store or APK installation required!
+        </div>
+    </div>
+</body>
+
+</html>
